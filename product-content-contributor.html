@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product Content Contributor – Marxley</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<!-- EMAILJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+emailjs.init("vZ6FMgovqE_etKDlJ");
+</script>
+
+<style>
+:root{
+  --bg:#070b16;
+  --panel:#0f172a;
+  --border:#1e293b;
+  --primary:#3b82f6;
+  --accent:#22c55e;
+  --text:#f1f5f9;
+  --muted:#94a3b8;
+}
+
+*{box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif}
+
+body{margin:0;background:var(--bg);color:var(--text)}
+
+.nav{
+  padding:18px 24px;
+  background:var(--panel);
+  border-bottom:2px solid var(--primary);
+}
+  html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+  
+  input, textarea, select {
+  font-size: 16px;
+}
+  
+
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:32px;
+  margin-bottom:30px;
+}
+
+.muted{color:var(--muted);font-size:14px}
+
+label{display:block;margin-top:16px;font-size:13px}
+
+input,textarea{
+  width:100%;
+  margin-top:6px;
+  padding:12px;
+  background:#020617;
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:var(--text);
+}
+
+textarea{height:120px;resize:none}
+
+button{
+  margin-top:24px;
+  padding:14px 24px;
+  background:var(--primary);
+  border:none;
+  border-radius:10px;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.success{
+  margin-top:16px;
+  color:var(--accent);
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="nav"><strong>Marxley Workforce</strong></div>
+
+<div class="container">
+
+<!-- JOB DETAILS -->
+<div class="card">
+  <h1>Product Content Contributor</h1>
+  <p class="muted">Remote · Flexible Hours</p>
+
+  <h2>Role Overview</h2>
+  <p class="muted">
+    Create, update, and optimize product listings to ensure accurate,
+    appealing, and conversion-focused product information.
+  </p>
+
+  <h2>Responsibilities</h2>
+  <ul class="muted">
+    <li>Write product titles and descriptions</li>
+    <li>Update pricing and stock details</li>
+    <li>Upload and organize product images</li>
+    <li>Maintain category accuracy</li>
+  </ul>
+
+  <h2>Requirements</h2>
+  <ul class="muted">
+    <li>Basic writing and editing skills</li>
+    <li>Attention to detail</li>
+    <li>Ability to follow guidelines</li>
+    <li>Reliable internet access</li>
+  </ul>
+</div>
+
+<!-- APPLICATION FORM -->
+<div class="card">
+  <h2>Apply for this Role</h2>
+
+  <form id="applyForm">
+    <input type="hidden" name="role" value="Product Content Contributor">
+
+    <label>Full Name</label>
+    <input name="full_name" required>
+
+    <label>Email Address</label>
+    <input type="email" name="email" required>
+
+    <label>Relevant Experience or Skills</label>
+    <textarea name="skills" required></textarea>
+
+    <label>Why are you a good fit for this role?</label>
+    <textarea name="message" required></textarea>
+
+    <button type="submit">Submit Application</button>
+  </form>
+
+  <div class="success" id="successMsg">
+    ✅ Application sent. We’ll review and contact you.
+  </div>
+</div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+document.getElementById("applyForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const form = e.target;
+
+  const params = {
+    role: form.role.value,
+    full_name: form.full_name.value,
+    email: form.email.value,
+    skills: form.skills.value,
+    message: form.message.value,
+    submission_date: new Date().toLocaleString()
+  };
+
+  // SEND TO ADMIN (YOU)
+  emailjs.send(
+    "service_7qp8l4l",
+    "template_boegw1d",
+    params
+  );
+
+  // AUTO-REPLY TO USER
+  emailjs.send(
+    "service_7qp8l4l",
+    "template_xoqiwlx",
+    params
+  );
+
+  document.getElementById("successMsg").style.display = "block";
+  form.reset();
+});
+</script>
+
+</body>
+</html>

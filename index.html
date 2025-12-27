@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Internal Workforce Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <!-- ===== INTERNAL CSS (NO EXTERNAL FILES) ===== -->
+  <style>
+
+/* ===== HIRING PROCESS CARDS ===== */
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+    input, textarea, select {
+  font-size: 16px;
+}
+    
+    .process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.process-card {
+  background-color: #020617;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 30px 22px;
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.process-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--primary);
+}
+
+.step-number {
+  position: absolute;
+  top: -18px;
+  left: 22px;
+  background-color: var(--primary);
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.process-card h4 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.process-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .process-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+    /* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    /* ===== COLOR THEME ===== */
+    :root {
+      --bg-main: #070b16;
+      --bg-panel: #0f172a;
+      --border: #1e293b;
+
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+
+      /* Theme colors */
+      --primary: #3b82f6;   /* Corporate blue */
+      --secondary: #14b8a6; /* Teal */
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      background-color: var(--bg-panel);
+      border-bottom: 2px solid var(--primary);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-brand {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+    }
+
+    .nav-links a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--secondary);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 26px;
+      height: 3px;
+      background-color: var(--text-main);
+      margin: 4px 0;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 100px 20px;
+      text-align: center;
+      background: linear-gradient(180deg, #020617, #070b16);
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .hero span {
+      color: var(--secondary);
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    .primary-btn {
+      margin-top: 30px;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 70px 20px;
+    }
+
+    .section.alt {
+      background-color: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section h2 {
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .section p {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ===== JOB GROUPS ===== */
+    .role-group {
+      margin: 50px 0 20px;
+      color: var(--secondary);
+      font-size: 18px;
+    }
+
+    .job-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .job-card {
+      background-color: #020617;
+      border: 1px solid var(--border);
+      padding: 22px;
+      border-radius: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .job-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--secondary);
+    }
+
+    .job-card h4 {
+      margin-bottom: 10px;
+    }
+
+    .job-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .job-card ul {
+      list-style: none;
+      margin-bottom: 15px;
+    }
+
+    .job-card li {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .secondary-btn {
+      background-color: var(--secondary);
+      color: #022c22;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 30px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-panel);
+        flex-direction: column;
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 15px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <div class="nav-brand">Marxley Workforce</div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#roles">Open Roles</a>
+      <a href="#process">Hiring Process</a>
+      <a href="login.html">Worker Login</a>
+    </nav>
+
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <h1>Remote Roles at <span>Marxley</span></h1>
+    <p>
+      Join Marxley’s internal workforce platform and support daily e-commerce
+       operations including product management, customer support, and content handling.
+
+    </p>
+   <a href="#roles">
+  <button class="primary-btn">Apply to Work With Us</button>
+</a>
+
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section" id="about">
+    <h2>About This Platform</h2>
+    <p>
+      This internal platform supports remote contributors who assist with operational
+      tasks required to maintain and scale e-commerce store activities.
+    </p>
+  </section>
+
+  <!-- ===== ROLES ===== -->
+  <section class="section alt" id="roles">
+    <h2>Open Remote Roles</h2>
+
+    <div class="role-group">🧩 Product & Catalog Operations</div>
+    <div class="job-grid">
+      <div class="job-card">
+        <h4>Product Content Contributor</h4>
+        <p>Create and update product listings.</p>
+        <ul>
+          <li>Flexible hours</li>
+          <li>Task-based work</li>
+        </ul>
+       <a href="product-content-contributor.html">
+  <button class="secondary-btn">View Details</button></a>
+
+      </div>
+    </div>
+
+    <div class="role-group">💬 Customer Support</div>
+    <div class="job-grid">
+      <div class="job-card">
+        <h4>Customer Support Assistant</h4>
+        <p>Respond to customer questions using templates.</p>
+        <ul>
+          <li>Remote</li>
+          <li>Flexible schedule</li>
+        </ul>
+        <a href="Customer Support.html">
+  <button class="secondary-btn">View Details</button></a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROCESS ===== -->
+ <section class="section" id="process">
+  <h2>Hiring Process</h2>
+
+  <div class="process-grid">
+
+    <div class="process-card">
+      <div class="step-number">1</div>
+      <h4>Apply</h4>
+      <p>
+        Submit your application and select the role that best fits your skills and availability.
+      </p>
+    </div>
+
+    <div class="process-card">
+      <div class="step-number">2</div>
+      <h4>Internal Review</h4>
+      <p>
+        Our team reviews applications and matches candidates to suitable operational roles.
+      </p>
+    </div>
+
+    <div class="process-card">
+      <div class="step-number">3</div>
+      <h4>Credential Setup</h4>
+      <p>
+        Approved applicants receive secure login credentials and role-based access.
+      </p>
+    </div>
+
+    <div class="process-card">
+      <div class="step-number">4</div>
+      <h4>Dashboard Access</h4>
+      <p>
+        Start working remotely using Marxley’s internal workforce tools.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    © 2025 Marxley. Internal Workforce Platform. Restricted Access.
+  </footer>
+
+  <!-- ===== JS ===== -->
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+  </script>
+
+</body>
+</html>

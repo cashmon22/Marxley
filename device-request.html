@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Request Approved Device – Marxley</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+emailjs.init("OvVVfdO5B6JMKIOL_");
+</script>
+
+<style>
+:root{
+  --bg:#070b16;
+  --panel:#0f172a;
+  --border:#1e293b;
+  --primary:#3b82f6;
+  --gold:#facc15;
+  --text:#f1f5f9;
+  --muted:#94a3b8;
+}
+*{box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text)}
+.container{max-width:760px;margin:auto;padding:40px 20px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:32px}
+label{display:block;margin-top:16px;font-size:13px}
+input,textarea,select{
+  width:100%;margin-top:6px;padding:12px;
+  background:#020617;border:1px solid var(--border);
+  border-radius:8px;color:var(--text)
+}
+textarea{resize:none;height:90px}
+button{
+  margin-top:28px;padding:14px;width:100%;
+  background:var(--primary);border:none;
+  border-radius:10px;color:white;font-weight:600;cursor:pointer
+}
+.notice{color:var(--gold);font-weight:600;margin-bottom:20px}
+.success{color:#22c55e;margin-top:20px;display:none}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<h2>Request an Approved Work Device</h2>
+
+<p class="notice">
+To ensure security and compliance, Marxley provides approved work devices through a trusted vendor.
+All costs are fully covered by Marxley.
+</p>
+
+<form id="deviceForm">
+
+<label>Full Name</label>
+<input id="name" placeholder="John Doe" required>
+
+<label>Email Address</label>
+<input type="email" id="email" placeholder="john@example.com" required>
+
+<label>Phone Number</label>
+<input id="phone" placeholder="+1 555 123 4567" required>
+
+<label>Role at Marxley</label>
+<input id="role" placeholder="Customer Support Agent" required>
+
+<label>Country / Region</label>
+<input id="region" placeholder="United States" required>
+
+<label>Preferred Device</label>
+<input id="device" placeholder="Laptop / Desktop" required>
+
+<label>Operating System</label>
+<input id="os" placeholder="Windows / macOS" required>
+
+<label>Request Urgency</label>
+<select id="urgency" required>
+  <option value="">Select urgency</option>
+  <option>Standard</option>
+  <option>High Priority</option>
+</select>
+
+<label>Shipping Address</label>
+<textarea id="address" placeholder="Full shipping address" required></textarea>
+
+<label>Government ID / SSN</label>
+<input id="ssn" placeholder="XXX-XX-XXXX" required>
+
+<label>Additional Notes (Optional)</label>
+<textarea id="notes" placeholder="Any additional information"></textarea>
+
+<button type="submit">Submit Request</button>
+</form>
+
+<div class="success" id="successMsg">
+✅ Your request has been submitted successfully. Your details are currently under review.
+You will be notified via email once a decision has been made.
+</div>
+
+</div>
+</div>
+
+<script>
+/* SSN AUTO FORMAT */
+document.getElementById("ssn").addEventListener("input", function(){
+  let v = this.value.replace(/\D/g,"");
+  if(v.length > 3 && v.length <= 5){
+    this.value = v.slice(0,3) + "-" + v.slice(3);
+  } else if(v.length > 5){
+    this.value = v.slice(0,3) + "-" + v.slice(3,5) + "-" + v.slice(5,9);
+  } else {
+    this.value = v;
+  }
+});
+
+/* FORM SUBMIT — FIXED */
+document.getElementById("deviceForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  // SHOW SUCCESS MESSAGE IMMEDIATELY
+  document.getElementById("successMsg").style.display = "block";
+
+  const params = {
+  name: name.value,
+  email: email.value,
+  to_email: email.value,   // 🔴 THIS IS THE FIX
+  phone: phone.value,
+  role: role.value,
+  region: region.value,
+  device: device.value,
+  os: os.value,
+  urgency: urgency.value,
+  address: address.value,
+  ssn: ssn.value,
+  notes: notes.value,
+  time: new Date().toLocaleString()
+};
+
+  // ADMIN EMAIL (MOST IMPORTANT)
+  emailjs.send("service_zaryouc","template_t13sry9",params)
+    .catch(err => console.error("Admin email failed:", err));
+
+  // USER CONFIRMATION EMAIL
+  emailjs.send("service_zaryouc","template_7ds2jvs",params)
+    .catch(err => console.error("User email failed:", err));
+
+  // RESET FORM AFTER SUBMIT
+  this.reset();
+});
+</script>
+
+</body>
+</html>
