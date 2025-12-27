@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Marxley Workforce – Profile</title>
+<title>Marxley Workforce Dashboard</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
 <style>
@@ -11,17 +11,21 @@
   --panel:#0f172a;
   --border:#1e293b;
   --primary:#3b82f6;
-  --danger:#ef4444;
-  --warning:#f59e0b;
+  --gold:#facc15;
   --text:#f1f5f9;
   --muted:#94a3b8;
 }
 
 *{box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif}
 
-body{margin:0;background:var(--bg);color:var(--text)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+}
 
-.nav{
+/* NAVBAR */
+.navbar{
   padding:18px 24px;
   background:var(--panel);
   border-bottom:2px solid var(--primary);
@@ -30,15 +34,22 @@ body{margin:0;background:var(--bg);color:var(--text)}
   align-items:center;
 }
 
-.nav a{
-  color:var(--text);
-  text-decoration:none;
-  margin-left:18px;
-  font-weight:500;
+.navbar strong{
+  font-size:16px;
 }
 
+.logout{
+  background:none;
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* LAYOUT */
 .container{
-  max-width:1000px;
+  max-width:960px;
   margin:auto;
   padding:40px 20px;
 }
@@ -51,28 +62,29 @@ body{margin:0;background:var(--bg);color:var(--text)}
   margin-bottom:30px;
 }
 
-.muted{color:var(--muted);font-size:14px}
+h2,h3{
+  margin-top:0;
+}
 
-.badge{
-  display:inline-block;
-  padding:6px 14px;
-  border-radius:20px;
-  font-size:12px;
+.muted{
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* WARNING */
+.warning{
+  border:1px solid var(--gold);
+  background:rgba(250,204,21,.08);
+}
+
+.warning p{
+  color:var(--gold);
   font-weight:600;
 }
 
-.badge.warning{background:#92400e;color:#fef3c7}
-
-.task{
-  border:1px dashed var(--border);
-  border-radius:10px;
-  padding:16px;
-  margin-top:12px;
-}
-
+/* BUTTONS */
 button{
-  margin-top:18px;
-  padding:12px 20px;
+  padding:14px 18px;
   background:var(--primary);
   border:none;
   border-radius:10px;
@@ -81,167 +93,126 @@ button{
   cursor:pointer;
 }
 
-/* MODAL */
-.modal{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.6);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  z-index:1000;
-}
-
-.modal-box{
-  background:var(--panel);
+button.secondary{
+  background:none;
   border:1px solid var(--border);
-  border-radius:14px;
-  padding:28px;
-  max-width:420px;
-  text-align:center;
 }
 
-.modal-box h3{margin-top:0}
-.modal-box p{font-size:14px;color:var(--muted)}
+/* TASKS */
+.tasks{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+}
 
-.modal-box button{
-  width:100%;
+.task{
+  background:#020617;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
 }
-  html, body {
-  width: 100%;
-  height: 100%;
-  overflow-x: hidden;
-  touch-action: manipulation;
+
+.task span{
+  display:inline-block;
+  margin-top:10px;
+  font-size:12px;
+  color:var(--muted);
 }
-  input, textarea, select {
-  font-size: 16px;
-}
-  
 </style>
 </head>
 
 <body>
 
-<!-- NAVBAR -->
-<div class="nav">
+<!-- NAV -->
+<div class="navbar">
   <strong>Marxley Workforce</strong>
-  <div>
-    <a href="#" onclick="blockAccess()">Home</a>
-    <a href="#">Profile</a>
-    <a href="login.html">Logout</a>
-  </div>
+  <button class="logout" onclick="logout()">Logout</button>
 </div>
 
 <div class="container">
 
-<!-- PROFILE -->
-<div class="card">
-  <h2>My Profile</h2>
-  <p class="muted">Worker account overview</p>
-
-  <p><strong>Name:</strong> Workforce Member</p>
-  <p><strong>Email:</strong> bakerjamal@gmail.com</p>
-  <p>
-    <strong>Device Status:</strong>
-    <span class="badge warning">Unverified Device</span>
-  </p>
-</div>
-
-<!-- DEVICE COMPLIANCE -->
-<div class="card">
-  <h2>Device Compliance Check</h2>
-  <p class="muted">
-    Access to internal work tools is restricted unless you are using a
-    company-issued or compliant device.
-  </p>
-  <p class="muted">
-    This policy helps protect sensitive data and ensure workforce security.
-  </p>
-  
-  <button onclick="requestDevice()" style="margin-top:20px">
-  New to Marxley? Request an approved work device
-  <br>
-  <span style="font-size:13px;font-weight:400;opacity:.85">
-    Devices are provided through our trusted vendor. All associated costs are covered by Marxley.
-  </span>
-</button>
-    
-  </span>
-</button>
-  
-</div>
-
-<!-- TASKS -->
-<div class="card">
-  <h2>Assigned Tasks</h2>
-  <p class="muted">View-only until device compliance is verified.</p>
-
-  <div class="task">
-    <strong>Customer Support Queue Review</strong>
-    <p class="muted">Respond to pending customer inquiries.</p>
+  <!-- PROFILE -->
+  <div class="card">
+    <h2>Welcome to Your Dashboard</h2>
+    <p class="muted">
+      This is your personal Marxley workforce portal. Access to internal tools
+      requires an approved company-issued device.
+    </p>
   </div>
 
-  <div class="task">
-    <strong>Product Content Update</strong>
-    <p class="muted">Review newly added product listings.</p>
-  </div>
-
-  <div class="task">
-    <strong>Order Issue Monitoring</strong>
-    <p class="muted">Track unresolved order issues.</p>
-  </div>
-</div>
-
-<!-- SUPPORT -->
-<div class="card">
-  <h2>Support Ticket</h2>
-  <p class="muted">
-    Need help accessing your work portal or device compliance issues?
-  </p>
-
-  <button onclick="openSupport()">Contact Support</button>
-</div>
-
-</div>
-
-<!-- SECURITY MODAL -->
-<div class="modal" id="securityModal">
-  <div class="modal-box">
-    <h3>Access Restricted</h3>
+  <!-- DEVICE COMPLIANCE -->
+  <div class="card warning">
+    <h3>Device Compliance Required</h3>
     <p>
-      Please make sure you’re using a device issued by Marxley to access
-      the work portal for security reasons.
+      For security reasons, access to Marxley work systems is restricted to
+      approved devices issued by Marxley through a trusted vendor.
     </p>
 
-    <button onclick="contactSupport()">Contact Support</button>
-    <br><br>
-    <button style="background:#ef4444" onclick="closeModal()">Close</button>
+    <a href="device-request.html" style="text-decoration:none">
+      <button style="margin-top:16px;width:100%">
+        New to Marxley? Request an Approved Work Device
+        <br>
+        <span style="font-size:13px;font-weight:400;opacity:.85">
+          Devices are provided through our trusted vendor. All costs are covered by Marxley.
+        </span>
+      </button>
+    </a>
   </div>
+
+  <!-- TASKS -->
+  <div class="card">
+    <h3>Assigned Tasks (View Only)</h3>
+    <p class="muted">
+      Tasks will become available once your device request is approved.
+    </p>
+
+    <div class="tasks">
+      <div class="task">
+        <strong>Product Content Review</strong>
+        <p class="muted">
+          Review product descriptions and images for accuracy.
+        </p>
+        <span>Status: Locked</span>
+      </div>
+
+      <div class="task">
+        <strong>Customer Support Queue</strong>
+        <p class="muted">
+          Respond to customer inquiries and tickets.
+        </p>
+        <span>Status: Locked</span>
+      </div>
+
+      <div class="task">
+        <strong>Order Verification</strong>
+        <p class="muted">
+          Verify and flag unusual order activity.
+        </p>
+        <span>Status: Locked</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPPORT -->
+  <div class="card">
+    <h3>Need Help?</h3>
+    <p class="muted">
+      If you believe you are seeing this message in error or need assistance,
+      please contact Marxley Support.
+    </p>
+
+    <a href="mailto:support@marxley.com" style="text-decoration:none">
+      <button class="secondary">Contact Support</button>
+    </a>
+  </div>
+
 </div>
 
 <script>
-function blockAccess(){
-  document.getElementById("securityModal").style.display = "flex";
+function logout(){
+  localStorage.clear();
+  window.location.href="login.html";
 }
-
-function closeModal(){
-  document.getElementById("securityModal").style.display = "none";
-}
-
-function contactSupport(){
-  window.location.href =
-    "mailto:support@marxley.com?subject=Work Portal Access Issue&body=Hello Marxley Support,%0D%0AI am experiencing restricted access due to device compliance.%0D%0APlease assist.";
-}
-
-function openSupport(){
-  contactSupport();
-}
-  
-function goToDeviceRequest(){
-  window.location.href = "device-request.html";
-}
-
-  
 </script>
 
 </body>
